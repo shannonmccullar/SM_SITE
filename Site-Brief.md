@@ -33,6 +33,8 @@ Successful people in midlife and beyond who are navigating the transition from h
 
 # Design References
 
+Visual identity finalized in [BRAND-GUIDE.md](./BRAND-GUIDE.md). Layout and interaction patterns in [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md).
+
 - shannonmccullar.com: my current site - I like the colors and fonts I chose there 
 - michaeldeank.com: text first - restraint, typography, workmanship (the way the green pointer moves around the circle of his photo as you slide down the page, etc)
 - billyoppenheimer.com: three columns, editorial structure, and newsletter integration
