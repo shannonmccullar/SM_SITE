@@ -1,0 +1,129 @@
+<div class="reader-controls" aria-label="Reading preferences">
+  <button type="button" class="reader-controls__btn" data-action="decrease-size" aria-label="Decrease text size" title="Smaller text">
+    A−
+  </button>
+  <button type="button" class="reader-controls__btn" data-action="increase-size" aria-label="Increase text size" title="Larger text">
+    A+
+  </button>
+  <button type="button" class="reader-controls__btn reader-controls__btn--font" data-action="cycle-font" aria-label="Change reading font" title="Change font">
+    Aa
+  </button>
+</div>
+
+<script>
+  const SIZE_KEY = 'sm-reader-size';
+  const FONT_KEY = 'sm-reader-font';
+
+  const sizes = ['0.9', '1', '1.12', '1.25'];
+
+  const fonts = {
+    brand: {
+      heading: "'Instrument Serif', Georgia, serif",
+      body: "'Work Sans', -apple-system, sans-serif",
+    },
+    classic: {
+      heading: "Georgia, 'Times New Roman', serif",
+      body: "Georgia, 'Times New Roman', serif",
+    },
+    modern: {
+      heading: "'Libre Baskerville', Georgia, serif",
+      body: "'Source Serif 4', Georgia, serif",
+    },
+  };
+
+  function getPanel() {
+    return document.querySelector('.reading-panel');
+  }
+
+  function applySize(index) {
+    const panel = getPanel();
+    if (!panel) return;
+    const clamped = Math.max(0, Math.min(sizes.length - 1, index));
+    panel.setAttribute('data-reader-size', sizes[clamped]);
+    localStorage.setItem(SIZE_KEY, String(clamped));
+  }
+
+  function applyFont(key) {
+    const panel = getPanel();
+    if (!panel || !fonts[key]) return;
+    const font = fonts[key];
+    panel.setAttribute('data-reader-font', key);
+    panel.style.setProperty('--reader-font-heading', font.heading);
+    panel.style.setProperty('--reader-font-body', font.body);
+    localStorage.setItem(FONT_KEY, key);
+  }
+
+  function initReaderControls() {
+    const panel = getPanel();
+    const controls = document.querySelector('.reader-controls');
+    if (!panel || !controls || controls.dataset.bound === 'true') return;
+
+    controls.dataset.bound = 'true';
+
+    const storedSize = Number(localStorage.getItem(SIZE_KEY));
+    const storedFont = localStorage.getItem(FONT_KEY);
+
+    applySize(Number.isFinite(storedSize) ? storedSize : 1);
+    applyFont(storedFont && fonts[storedFont] ? storedFont : 'brand');
+
+    controls.querySelectorAll('[data-action]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const action = button.getAttribute('data-action');
+        const currentSize = sizes.indexOf(panel.getAttribute('data-reader-size') || '1');
+        const fontKeys = Object.keys(fonts);
+        const currentFont = panel.getAttribute('data-reader-font') || 'brand';
+        const fontIndex = fontKeys.indexOf(currentFont);
+
+        if (action === 'decrease-size') applySize(currentSize - 1);
+        if (action === 'increase-size') applySize(currentSize + 1);
+        if (action === 'cycle-font') applyFont(fontKeys[(fontIndex + 1) % fontKeys.length]);
+      });
+    });
+  }
+
+  initReaderControls();
+  document.addEventListener('astro:after-swap', initReaderControls);
+</script>
+
+<style>
+  .reader-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: var(--space-md);
+  }
+
+  .reader-controls__btn {
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.4rem;
+    border: 1px solid var(--color-ink-subtle);
+    border-radius: 50%;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-harbor);
+    cursor: pointer;
+    transition:
+      color var(--transition),
+      border-color var(--transition);
+  }
+
+  .reader-controls__btn--font {
+    min-width: 2.25rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+  }
+
+  .reader-controls__btn:hover {
+    color: var(--color-ink);
+    border-color: var(--color-harbor);
+  }
+
+  .reader-controls__btn:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+</style>

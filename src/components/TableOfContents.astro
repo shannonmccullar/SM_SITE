@@ -1,0 +1,73 @@
+---
+export interface TocItem {
+  id: string;
+  text: string;
+  depth?: number;
+}
+
+interface Props {
+  items?: TocItem[];
+  label?: string;
+}
+
+const { items = [], label = 'On this page' } = Astro.props;
+const visibleItems = items.filter((item) => item.text);
+---
+
+<nav class="toc" aria-label="Table of contents">
+  <p class="toc__label eyebrow">{label}</p>
+  {
+    visibleItems.length > 0 ? (
+      <ol class="toc__list">
+        {visibleItems.map((item) => (
+          <li class={`toc__item toc__item--depth-${item.depth ?? 2}`}>
+            <a class="toc__link" href={`#${item.id}`}>
+              {item.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p class="toc__empty text-meta">No sections yet.</p>
+    )
+  }
+</nav>
+
+<style>
+  .toc {
+    font-size: var(--text-sm);
+  }
+
+  .toc__label {
+    margin-bottom: var(--space-sm);
+  }
+
+  .toc__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toc__item + .toc__item {
+    margin-top: 0.5rem;
+  }
+
+  .toc__item--depth-3 {
+    padding-left: 0.75rem;
+  }
+
+  .toc__link {
+    color: var(--color-harbor);
+    text-decoration: none;
+    line-height: 1.45;
+    transition: color var(--transition);
+  }
+
+  .toc__link:hover {
+    color: var(--color-ink);
+  }
+
+  .toc__empty {
+    margin: 0;
+  }
+</style>

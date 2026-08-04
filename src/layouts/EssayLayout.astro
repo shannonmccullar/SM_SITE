@@ -1,0 +1,49 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ThreeColumnLayout from './ThreeColumnLayout.astro';
+import ReaderControls from '../components/ReaderControls.astro';
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  essay: CollectionEntry<'essays'>;
+}
+
+const { essay } = Astro.props;
+const { Content, headings } = await render(essay);
+
+const formattedDate = essay.data.date.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const toc = headings
+  .filter((heading) => heading.depth >= 2 && heading.depth <= 3)
+  .map((heading) => ({
+    id: heading.slug,
+    text: heading.text,
+    depth: heading.depth,
+  }));
+---
+
+<BaseLayout title={essay.data.title} description={essay.data.excerpt}>
+  <ThreeColumnLayout toc={toc}>
+    <div class="essay-controls">
+      <ReaderControls />
+    </div>
+    <article class="reading-panel prose" data-reader-size="1" data-reader-font="brand">
+      {
+        essay.data.topic && (
+          <p class="eyebrow topic-tag">{essay.data.topic.replace('-', ' ')}</p>
+        )
+      }
+      <header>
+        <h1>{essay.data.title}</h1>
+        <p class="text-meta">{formattedDate}</p>
+      </header>
+      <hr class="rule" />
+      <Content />
+    </article>
+  </ThreeColumnLayout>
+</BaseLayout>

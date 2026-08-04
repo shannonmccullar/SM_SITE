@@ -1,0 +1,26 @@
+---
+import AuthorSidebar from '../components/AuthorSidebar.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import type { TocItem } from '../components/TableOfContents.astro';
+
+interface Props {
+  toc?: TocItem[];
+  tocLabel?: string;
+}
+
+const { toc = [], tocLabel } = Astro.props;
+---
+
+<div class="site-grid">
+  <div class="site-grid__sidebar">
+    <AuthorSidebar />
+  </div>
+
+  <div class="site-grid__main">
+    <slot />
+  </div>
+
+  <div class="site-grid__toc">
+    <TableOfContents items={toc} label={tocLabel} />
+  </div>
+</div>

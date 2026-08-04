@@ -1,0 +1,41 @@
+---
+const year = new Date().getFullYear();
+const contactEmail = 'shannonmccullar@gmail.com';
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__copy">&copy; {year} Shannon McCullar</p>
+    <p class="site-footer__links">
+      <a class="text-link" href={`mailto:${contactEmail}`}>Get in touch</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-ink-subtle);
+    margin-top: auto;
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    max-width: var(--width-site);
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .site-footer__copy {
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--color-ink-muted);
+  }
+
+  .site-footer__links {
+    margin: 0;
+  }
+</style>

@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ThreeColumnLayout from '../../layouts/ThreeColumnLayout.astro';
+import { getCollection } from 'astro:content';
+
+const essays = (await getCollection('essays', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const toc = essays.map((essay) => ({
+  id: `essay-${essay.slug}`,
+  text: essay.data.title,
+  depth: 2,
+}));
+---
+
+<BaseLayout
+  title="Essays"
+  description="Long-form writing on transformation, coaching, leadership, and living with greater discernment."
+>
+  <ThreeColumnLayout toc={toc} tocLabel="Essays">
+    <section class="page-content">
+      <p class="eyebrow">Essays</p>
+      <h1 id="writing">Writing</h1>
+      <p>Long-form essays on transformation, coaching, and the work of becoming.</p>
+
+      <ul class="essay-list">
+        {
+          essays.map((essay) => (
+            <li class="essay-list__item" id={`essay-${essay.slug}`}>
+              <a class="essay-list__title" href={`/essays/${essay.slug}/`}>
+                {essay.data.title}
+              </a>
+              <p class="text-meta">
+                {essay.data.date.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </p>
+              <p>{essay.data.excerpt}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </ThreeColumnLayout>
+</BaseLayout>
+
+<style>
+  .essay-list {
+    list-style: none;
+    margin: var(--space-xl) 0 0;
+    padding: 0;
+  }
+
+  .essay-list__item {
+    scroll-margin-top: calc(var(--space-lg) + 4rem);
+  }
+
+  .essay-list__item + .essay-list__item {
+    margin-top: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-ink-subtle);
+  }
+
+  .essay-list__title {
+    display: inline-block;
+    margin-bottom: var(--space-xs);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .essay-list__title:hover {
+    color: var(--color-harbor);
+  }
+</style>

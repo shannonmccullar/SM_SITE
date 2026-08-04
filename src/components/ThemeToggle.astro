@@ -1,0 +1,82 @@
+<button
+  type="button"
+  class="theme-toggle"
+  aria-label="Toggle light or dark mode"
+  title="Toggle theme"
+>
+  <span class="theme-toggle__icon theme-toggle__icon--light" aria-hidden="true">☀</span>
+  <span class="theme-toggle__icon theme-toggle__icon--dark" aria-hidden="true">☾</span>
+</button>
+
+<script>
+  const STORAGE_KEY = 'sm-theme';
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+    localStorage.setItem(STORAGE_KEY, theme);
+  }
+
+  function initThemeToggle() {
+    const button = document.querySelector('.theme-toggle');
+    if (!button || button.dataset.bound === 'true') return;
+
+    button.dataset.bound = 'true';
+    button.addEventListener('click', () => {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      applyTheme(isDark ? 'light' : 'dark');
+    });
+  }
+
+  initThemeToggle();
+  document.addEventListener('astro:after-swap', initThemeToggle);
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.625rem;
+    height: 1.625rem;
+    padding: 0;
+    border: 1px solid var(--color-ink-subtle);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-harbor);
+    cursor: pointer;
+    transition:
+      color var(--transition),
+      border-color var(--transition);
+  }
+
+  .theme-toggle:hover {
+    color: var(--color-ink);
+    border-color: var(--color-harbor);
+  }
+
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+
+  .theme-toggle__icon {
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
+  .theme-toggle__icon--dark {
+    display: none;
+  }
+
+  :global(html[data-theme='dark']) .theme-toggle__icon--light {
+    display: none;
+  }
+
+  :global(html[data-theme='dark']) .theme-toggle__icon--dark {
+    display: inline;
+  }
+</style>
