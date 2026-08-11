@@ -27,6 +27,7 @@
 
   --leading-body: 1.7;
   --leading-heading: 1.1;
+  --tracking-heading: 0.025em;
 
   --space-xs: 0.5rem;
   --space-sm: 1rem;
@@ -41,6 +42,7 @@
   --width-toc: 20%;
   --width-center-min: 22rem;
   --width-portrait: 10rem;
+  --color-portrait-mat: #ece9e4;
 
   --transition: 180ms ease;
 }
@@ -93,12 +95,14 @@ h4 {
   font-family: var(--font-heading);
   font-weight: 400;
   line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
   margin: 0 0 var(--space-sm);
 }
 
 h1 {
   font-size: clamp(2.25rem, 5vw, var(--text-h1));
   line-height: 1.1;
+  letter-spacing: 0.03em;
 }
 
 h2 {
@@ -146,7 +150,7 @@ a:focus-visible {
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.02em;
-  color: var(--color-maroon);
+  color: var(--color-harbor);
   padding-bottom: 0.125rem;
   border-bottom: 2px solid transparent;
   transition:
@@ -162,6 +166,14 @@ a:focus-visible {
 .site-header a.site-nav__link[aria-current='page'] {
   color: var(--color-maroon);
   border-bottom-color: var(--color-gold);
+}
+
+.site-header {
+  border-bottom: 1px solid var(--color-maroon);
+}
+
+.site-footer {
+  border-top: 1px solid var(--color-maroon);
 }
 
 .eyebrow {
@@ -256,6 +268,11 @@ a:focus-visible {
 
 .reading-panel :where(h1, h2, h3, h4) {
   font-family: var(--reader-font-heading);
+  letter-spacing: var(--tracking-heading);
+}
+
+.reading-panel h1 {
+  letter-spacing: 0.03em;
 }
 
 /* Site-wide three-column layout: sidebar | main | TOC */
@@ -284,14 +301,29 @@ a:focus-visible {
 .author-sidebar__portrait {
   max-width: var(--width-portrait);
   margin-bottom: var(--space-sm);
-  background: var(--color-portrait-bg);
-  border: 1px solid var(--color-ink-subtle);
+  border-radius: 0.375rem;
+  overflow: hidden;
 }
 
 .author-sidebar__portrait img {
   width: 100%;
   height: auto;
   display: block;
+  border-radius: 0.375rem;
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, #000 65%, rgb(0 0 0 / 0.55) 82%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 0%, #000 65%, rgb(0 0 0 / 0.55) 82%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Charcoal reads on paper — restore a light mat when the page goes dark */
+html[data-theme='dark'] .author-sidebar__portrait {
+  background: var(--color-portrait-mat);
+  padding: 0.35rem 0.4rem 0.5rem;
 }
 
 .author-sidebar__bio {
@@ -319,6 +351,10 @@ a:focus-visible {
   font-size: clamp(1.5rem, 2.5vw, var(--text-h2));
   margin-bottom: var(--space-md);
   scroll-margin-top: calc(var(--space-lg) + 4rem);
+}
+
+.essay-list__title {
+  letter-spacing: var(--tracking-heading);
 }
 
 .page-content :where(h2, h3)[id] {
